@@ -1,0 +1,77 @@
+<!-- JUEGO MEMORIA TURÍSTICA — consigna punto 4 -->
+<div class="container py-4">
+
+  <!-- Encabezado y controles -->
+  <div class="text-center mb-4">
+    <h2 class="mb-1">Juego de Memoria Turística</h2>
+    <p class="text-muted">Encontrá los 6 pares de destinos. Tenés {{ MAX_INTENTOS }} intentos.</p>
+
+    <!-- Panel de estado -->
+    <div class="d-flex justify-content-center gap-4 my-3">
+      <div class="badge bg-primary fs-6 px-3 py-2">
+        <i class="bi bi-arrow-repeat me-1"></i>Intentos: {{ intentos() }}
+      </div>
+      <div class="badge bg-secondary fs-6 px-3 py-2" [class.bg-danger]="intentosRestantes <= 5">
+        <i class="bi bi-hourglass-split me-1"></i>Restantes: {{ intentosRestantes }}
+      </div>
+    </div>
+
+    <!-- Botones -->
+    <div class="d-flex gap-2 justify-content-center mb-3">
+      @if (!juegoIniciado()) {
+        <button class="btn btn-primary btn-lg" (click)="iniciar()">
+          <i class="bi bi-play-fill me-1"></i>Iniciar juego
+        </button>
+      } @else {
+        <button class="btn btn-outline-secondary" (click)="iniciar()">
+          <i class="bi bi-arrow-clockwise me-1"></i>Reiniciar
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Mensaje de Victoria -->
+  @if (victoria()) {
+    <div class="alert alert-success text-center fs-5 mb-4" role="alert">
+      <i class="bi bi-trophy-fill me-2"></i>¡Felicitaciones! Descubriste todos los pares en {{ intentos() }} intentos.
+    </div>
+  }
+
+  <!-- Mensaje de Derrota -->
+  @if (derrota()) {
+    <div class="alert alert-danger text-center fs-5 mb-4" role="alert">
+      <i class="bi bi-emoji-frown me-2"></i>¡Agotaste los intentos! Hacé clic en Reiniciar para volver a jugar.
+    </div>
+  }
+
+  <!-- Grilla de cartas (solo visible si el juego está iniciado) -->
+  @if (juegoIniciado()) {
+    <div class="memory-grid">
+      @for (carta of cartas(); track carta.id) {
+        <div
+          class="memory-card"
+          [ngClass]="{ 'flipped': carta.volteada || carta.emparejada, 'matched': carta.emparejada }"
+          (click)="voltear(carta)"
+          [attr.aria-label]="'Carta ' + (carta.volteada || carta.emparejada ? carta.nombre : 'tapada')"
+          role="button">
+          <div class="memory-card__inner">
+            <!-- Reverso (tapada) -->
+            <div class="memory-card__front">
+              <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <!-- Frente (destino) -->
+            <div class="memory-card__back">
+              <img [src]="carta.img" [alt]="carta.nombre">
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <!-- Placeholder cuando no se inició -->
+    <div class="text-center py-5 text-muted">
+      <i class="bi bi-grid-3x3-gap" style="font-size:4rem;"></i>
+      <p class="mt-3">Presioná <strong>Iniciar juego</strong> para comenzar.</p>
+    </div>
+  }
+</div>

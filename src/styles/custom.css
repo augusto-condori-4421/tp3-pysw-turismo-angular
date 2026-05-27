@@ -1,0 +1,736 @@
+/* ================================================
+   ViajesMundo — custom.css (adaptado del TP2 para Angular)
+   Rutas de imágenes actualizadas a /assets/
+================================================ */
+
+body {
+  font-family: 'Nunito', sans-serif;
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+}
+
+/* ---- BRAND ---- */
+.brand-logo-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--bs-primary);
+}
+
+.brand-name span {
+  color: var(--bs-primary);
+}
+
+/* ---- HERO PRINCIPAL ---- */
+.hero-vm {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-vm__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-vm__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.3), rgba(0,0,0,.88));
+  z-index: 1;
+}
+
+.hero-vm__content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-vm__title {
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  color: #fff;
+  line-height: 1.1;
+}
+
+.hero-vm__title em {
+  font-style: italic;
+  color: var(--bs-primary);
+}
+
+.hero-vm__subtitle {
+  color: rgba(255,255,255,.8);
+}
+
+/* ---- PAGE HERO (páginas internas) ---- */
+.page-hero-vm {
+  background: var(--bs-primary);
+  color: #fff;
+  padding: 5rem 0 3rem;
+}
+
+.page-hero-vm h1,
+.page-hero-vm p {
+  color: #fff;
+}
+
+/* ---- DESTINO CARDS (grid home) ---- */
+.destino-card-vm {
+  position: relative;
+  overflow: hidden;
+  border-radius: .75rem;
+  cursor: pointer;
+}
+
+.destino-card-vm__img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+
+.destino-card-vm--featured .destino-card-vm__img {
+  height: 440px;
+}
+
+.destino-card-vm:hover .destino-card-vm__img {
+  transform: scale(1.05);
+}
+
+.destino-card-vm__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.9), transparent 70%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.destino-card-vm:hover .destino-card-vm__overlay,
+.destino-card-vm--featured .destino-card-vm__overlay {
+  opacity: 1;
+}
+
+.destino-card-vm__title {
+  color: #fff;
+  margin: .2rem 0;
+}
+
+.destino-card-vm__price {
+  color: #ffc107;
+  font-weight: 700;
+}
+
+/* ---- DESTINO MASONRY (página destinos) ---- */
+.destino-masonry-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: .75rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.destino-masonry-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+
+.destino-masonry-card:hover img {
+  transform: scale(1.04);
+}
+
+.destino-masonry-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.9), transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.destino-masonry-card:hover .destino-masonry-overlay,
+.destino-masonry-card:focus-within .destino-masonry-overlay {
+  opacity: 1;
+}
+
+@media (max-width: 991px) {
+  .destino-masonry-overlay { opacity: 1; }
+}
+
+.destino-masonry-overlay h5 {
+  color: #fff;
+  margin: .2rem 0;
+}
+
+.destino-masonry-overlay p {
+  color: rgba(255,255,255,.7);
+  font-size: .82rem;
+  margin: 0;
+}
+
+/* ---- CONTADOR ---- */
+.counter-section-vm {
+  background: #0b1c2d;
+  padding: 4rem 0;
+}
+
+.counter-item-vm {
+  text-align: center;
+  color: #fff;
+}
+
+.counter-icon-vm {
+  font-size: 2.2rem;
+  color: var(--bs-primary);
+  display: block;
+  margin-bottom: .5rem;
+}
+
+.counter-num-vm {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+}
+
+.counter-suf-vm {
+  color: #ffc107;
+}
+
+.counter-lbl-vm {
+  color: rgba(255,255,255,.6);
+  font-size: .875rem;
+}
+
+/* ---- TESTIMONIOS ---- */
+.testimonio-card-vm {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.testimonio-stars {
+  color: #ffc107;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+}
+
+.testimonio-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--bs-primary);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* ---- FOOTER ---- */
+.footer-vm {
+  background: #060c14 !important;
+  color: rgba(255,255,255,.75);
+}
+
+.footer-vm a {
+  color: rgba(255,255,255,.55);
+  text-decoration: none;
+}
+
+.footer-vm a:hover {
+  color: var(--bs-primary);
+}
+
+.footer-vm h5,
+.footer-vm h6 {
+  color: #fff;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.social-sprite-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  text-decoration: none;
+  transition: background .2s;
+}
+
+.social-sprite-link:hover {
+  background: var(--bs-primary);
+}
+
+.social-sprite-link .bi {
+  color: #fff;
+}
+
+.map-container {
+  border-radius: .75rem;
+  overflow: hidden;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 250px;
+  border: 0;
+}
+
+/* ---- FLIP CARDS (Agencias) ---- */
+.flip-card-vm {
+  perspective: 1000px;
+  height: 310px;
+  cursor: pointer;
+}
+
+.flip-card-vm__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform .6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card-vm:hover .flip-card-vm__inner,
+.flip-card-vm.flipped .flip-card-vm__inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-vm__front,
+.flip-card-vm__back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: .75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.flip-card-vm__front {
+  background: var(--bs-body-bg);
+  box-shadow: 0 4px 16px rgba(0,0,0,.1);
+}
+
+.flip-card-vm__back {
+  background: #0b1c2d;
+  color: #fff;
+  transform: rotateY(180deg);
+}
+
+.flip-card-vm__back h5,
+.flip-card-vm__back h6 {
+  color: #fff;
+}
+
+.flip-card-vm__back p,
+.flip-card-vm__back li {
+  color: rgba(255,255,255,.75);
+  font-size: .875rem;
+}
+
+.agencia-avatar-vm {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--bs-primary);
+  color: #fff;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: .75rem;
+}
+
+@media (max-width: 991px) {
+  .flip-card-vm { height: 360px; }
+}
+
+/* ---- CONTACTO ---- */
+.contact-info-vm {
+  background: #0b1c2d;
+  border-radius: .75rem;
+  color: #fff;
+  padding: 2rem;
+  height: 100%;
+}
+
+.contact-info-vm p,
+.contact-info-vm small {
+  color: rgba(255,255,255,.75);
+}
+
+.contact-detail-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(47,164,231,.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bs-primary);
+  flex-shrink: 0;
+}
+
+/* ---- PRECIOS ---- */
+.plan-price-vm {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--bs-primary);
+}
+
+.plan-feature-check {
+  color: var(--bs-success);
+}
+
+.plan-feature-no {
+  color: var(--bs-secondary-color);
+}
+
+/* ---- BLOG ---- */
+.blog-author-avatar,
+.comment-avatar {
+  border-radius: 50%;
+  background: var(--bs-primary);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.blog-author-avatar {
+  width: 34px;
+  height: 34px;
+  font-size: .85rem;
+}
+
+.comment-avatar {
+  width: 42px;
+  height: 42px;
+  font-size: .95rem;
+}
+
+.comment-vm {
+  border-left: 3px solid var(--bs-primary);
+  padding-left: 1rem;
+}
+
+/* ---- SECTION EYEBROW ---- */
+.section-eyebrow {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  color: var(--bs-primary);
+  margin-bottom: .5rem;
+}
+
+/* ---- MEGA MENU ---- */
+.dropdown-mega {
+  position: static;
+}
+
+.mega-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--bs-body-bg);
+  border-top: 3px solid var(--bs-primary);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  padding: 1.5rem 2rem;
+  display: flex;
+  gap: 2rem;
+  z-index: 1000;
+}
+
+.mega-menu h6 {
+  font-weight: 700;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--bs-primary);
+  margin-bottom: .5rem;
+}
+
+.mega-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mega-menu ul li a {
+  color: var(--bs-body-color);
+  text-decoration: none;
+  font-size: .875rem;
+  display: block;
+  padding: .2rem 0;
+  transition: color .2s;
+}
+
+.mega-menu ul li a:hover {
+  color: var(--bs-primary);
+}
+
+/* ---- SLIDE DESTINOS ---- */
+.slide-destinos-vm {
+  position: relative;
+  overflow: hidden;
+  border-radius: .75rem;
+  background: #0b1c2d;
+  min-height: 420px;
+}
+
+/* Cada item: apilado, ocupa todo el espacio, transición fade */
+.slide-destinos-vm__item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .5s ease;
+  pointer-events: none;
+}
+
+.slide-destinos-vm__item.active {
+  opacity: 1;
+  pointer-events: auto;
+  position: relative; /* Para que el contenedor tenga altura */
+}
+
+.slide-destinos-vm__item img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-destinos-vm__caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.9), transparent);
+  padding: 2rem 1.5rem 1.5rem;
+  color: #fff;
+}
+
+.slide-destinos-vm__caption h3 {
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.slide-destinos-vm__caption p {
+  color: rgba(255,255,255,.8);
+  margin-bottom: 0;
+}
+
+.slide-destinos-vm__btn {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,.2);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background .2s;
+  backdrop-filter: blur(4px);
+  z-index: 2;
+}
+
+.slide-destinos-vm__btn:hover {
+  background: var(--bs-primary);
+}
+
+.slide-destinos-vm__btn--prev { left: 1rem; }
+.slide-destinos-vm__btn--next { right: 1rem; }
+
+.slide-destinos-vm__dots {
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  padding: .75rem 0;
+}
+
+.slide-destinos-vm__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.4);
+  border: none;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.slide-destinos-vm__dot.active {
+  background: var(--bs-primary);
+  transform: scale(1.3);
+}
+
+/* ---- PAQUETES TURISTICOS ---- */
+.paquete-card-vm img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.carrito-badge {
+  cursor: pointer;
+}
+
+/* ---- JUEGO MEMORIA ---- */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+@media (max-width: 576px) {
+  .memory-grid { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .slide-destinos-vm__item img { height: 260px; }
+}
+
+.memory-card {
+  aspect-ratio: 1;
+  perspective: 600px;
+  cursor: pointer;
+}
+
+.memory-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .45s ease;
+}
+
+.memory-card.flipped .memory-card__inner,
+.memory-card.matched .memory-card__inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card__front,
+.memory-card__back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: .5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.memory-card__front {
+  background: linear-gradient(135deg, var(--bs-primary), #0b1c2d);
+}
+
+.memory-card__front i {
+  font-size: 2.2rem;
+  color: rgba(255,255,255,.6);
+}
+
+.memory-card__back {
+  transform: rotateY(180deg);
+  background: #fff;
+}
+
+.memory-card__back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memory-card.matched .memory-card__front,
+.memory-card.matched .memory-card__back {
+  border: 3px solid var(--bs-success);
+}
+
+/* ---- RESERVAS ---- */
+.reserva-resumen-vm {
+  background: #0b1c2d;
+  border-radius: .75rem;
+  color: #fff;
+  padding: 1.5rem;
+}
+
+.reserva-resumen-vm h6,
+.reserva-resumen-vm p {
+  color: rgba(255,255,255,.85);
+  margin-bottom: .25rem;
+}
+
+.reserva-resumen-vm .display-6 {
+  color: var(--bs-primary);
+}
+
+/* ---- BLOG IMG WRAP ---- */
+.blog-img-wrap {
+  overflow: hidden;
+  border-radius: .375rem .375rem 0 0;
+}
+
+.blog-img-wrap img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform .4s ease;
+  display: block;
+}
+
+.blog-img-wrap:hover img {
+  transform: scale(1.04);
+}
+
+.blog-cat-badge {
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  z-index: 1;
+}
+
+/* ---- ANIMACIONES AOS personalizado ---- */
+[data-aos] {
+  pointer-events: none;
+}
+
+[data-aos].aos-animate {
+  pointer-events: auto;
+}

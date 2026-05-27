@@ -1,0 +1,150 @@
+<!-- NAVBAR principal — ViajesMundo -->
+<nav class="navbar navbar-expand-lg sticky-top bg-body-tertiary shadow-sm" id="mainNavbar">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+      <img src="assets/logo.webp" alt="ViajesMundo" class="brand-logo-img">
+      <span class="brand-name">Viajes<span>Mundo</span></span>
+    </a>
+
+    <!-- Toggler móvil -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navContent"
+            aria-controls="navContent" aria-expanded="false" aria-label="Menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <!-- Destinos con mega-menu -->
+        <li class="nav-item dropdown-mega">
+          <a class="nav-link" routerLinkActive="active" routerLink="/destinos"
+             (click)="toggleMega('destinos'); $event.stopPropagation()">
+            Destinos <i class="bi bi-chevron-down small"></i>
+          </a>
+          <div class="mega-menu" [class.d-none]="megaAbierto() !== 'destinos'">
+            <div>
+              <h6>Por Tipo</h6>
+              <ul>
+                <li><a routerLink="/destinos">Cultural</a></li>
+                <li><a routerLink="/destinos">Naturaleza</a></li>
+                <li><a routerLink="/destinos">Sol y Playa</a></li>
+                <li><a routerLink="/destinos">Gastronómico</a></li>
+              </ul>
+            </div>
+            <div>
+              <h6>Por Región</h6>
+              <ul>
+                <li><a routerLink="/destinos">América del Sur</a></li>
+                <li><a routerLink="/destinos">América Central</a></li>
+                <li><a routerLink="/destinos">El Caribe</a></li>
+              </ul>
+            </div>
+            <div>
+              <h6>Populares</h6>
+              <ul>
+                <li><a routerLink="/destinos">Machu Picchu</a></li>
+                <li><a routerLink="/destinos">Patagonia</a></li>
+                <li><a routerLink="/destinos">Cataratas</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <!-- Agencias -->
+        <li class="nav-item dropdown-mega">
+          <a class="nav-link" routerLinkActive="active" routerLink="/agencias"
+             (click)="toggleMega('agencias'); $event.stopPropagation()">
+            Agencias <i class="bi bi-chevron-down small"></i>
+          </a>
+          <div class="mega-menu" [class.d-none]="megaAbierto() !== 'agencias'">
+            <div>
+              <h6>Nuestros Agentes</h6>
+              <ul>
+                <li><a routerLink="/agencias">Ver todos</a></li>
+                <li><a routerLink="/agencias">Mejor calificados</a></li>
+              </ul>
+            </div>
+            <div>
+              <h6>Servicios</h6>
+              <ul>
+                <li><a routerLink="/agencias">Paquetes armados</a></li>
+                <li><a routerLink="/agencias">Viajes a medida</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <!-- Precios -->
+        <li class="nav-item dropdown-mega">
+          <a class="nav-link" routerLinkActive="active" routerLink="/precios"
+             (click)="toggleMega('precios'); $event.stopPropagation()">
+            Precios <i class="bi bi-chevron-down small"></i>
+          </a>
+          <div class="mega-menu" [class.d-none]="megaAbierto() !== 'precios'">
+            <div>
+              <h6>Planes</h6>
+              <ul>
+                <li><a routerLink="/precios">Plan Básico</a></li>
+                <li><a routerLink="/precios">Plan Premium</a></li>
+                <li><a routerLink="/precios">Plan Élite</a></li>
+              </ul>
+            </div>
+            <div>
+              <h6>Comparar</h6>
+              <ul>
+                <li><a routerLink="/precios">Comparador</a></li>
+                <li><a routerLink="/precios">Ofertas del mes</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="/contacto">Contacto</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="/reservas">Reservas</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="/juego">
+            <i class="bi bi-controller me-1"></i>Juego
+          </a>
+        </li>
+
+      </ul>
+
+      <!-- Acciones derecha -->
+      <div class="d-flex align-items-center gap-2">
+
+        <!-- Carrito -->
+        <a routerLink="/precios" class="btn btn-outline-primary btn-sm position-relative" title="Carrito" aria-label="Ver carrito">
+          <i class="bi bi-cart3"></i>
+          @if (carrito.cantidadTotal() > 0) {
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              {{ carrito.cantidadTotal() }}
+            </span>
+          }
+        </a>
+
+        <!-- Dark mode -->
+        <button class="btn btn-outline-primary btn-sm rounded-circle" (click)="theme.toggle()" title="Cambiar tema">
+          <i class="bi" [class.bi-moon-fill]="!theme.isDark()" [class.bi-sun-fill]="theme.isDark()"></i>
+        </button>
+
+        <!-- Phishing (Facebook) -->
+        <a routerLink="/phishing" class="btn btn-primary btn-sm">
+          <i class="bi bi-facebook me-1"></i>Iniciar sesión
+        </a>
+
+        <!-- Reservar -->
+        <a routerLink="/contacto" class="btn btn-primary btn-sm">Reservar ahora</a>
+      </div>
+    </div>
+  </div>
+</nav>

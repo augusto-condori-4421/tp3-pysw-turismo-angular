@@ -1,0 +1,203 @@
+<!-- HERO -->
+<section class="hero-vm" aria-label="Sección principal">
+  <img src="assets/machu-picchu.webp" alt="" class="hero-vm__bg" aria-hidden="true">
+  <div class="hero-vm__overlay" aria-hidden="true"></div>
+  <div class="hero-vm__content container py-5">
+    <span class="section-eyebrow d-block mb-3">Bienvenidos a ViajesMundo</span>
+    <h1 class="hero-vm__title mb-4">Descubre el mundo con <em>nosotros</em></h1>
+    <p class="hero-vm__subtitle mb-5">Experiencias únicas, destinos increíbles y la mejor atención para que tu viaje sea inolvidable.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a routerLink="/destinos" class="btn btn-primary btn-lg">Ver destinos</a>
+      <a routerLink="/contacto" class="btn btn-outline-light btn-lg">Contactarnos</a>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINOS DESTACADOS — usando app-destino-card -->
+<section class="py-5" aria-labelledby="destinos-title">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-eyebrow">Lo más visto</span>
+      <h2 id="destinos-title">Destinos Destacados</h2>
+      <p class="text-muted">Elegidos por miles de viajeros que confiaron en nosotros.</p>
+    </div>
+    <div class="row g-3">
+      <!-- Card grande (featured) -->
+      <div class="col-md-5" data-aos="fade-right">
+        <app-destino-card
+          img="assets/machu-picchu.webp"
+          alt="Machu Picchu"
+          badge="Cultural"
+          badgeClass="bg-warning text-dark"
+          titulo="Machu Picchu"
+          precio="$1.250 USD"
+          link="/precios"
+          [featured]="true">
+        </app-destino-card>
+      </div>
+      <!-- 4 cards pequeñas -->
+      <div class="col-md-7">
+        <div class="row g-3">
+          <div class="col-6" data-aos="fade-up" data-aos-delay="100">
+            <app-destino-card img="assets/patagonia.webp" alt="Patagonia"
+              badge="Naturaleza" badgeClass="bg-primary"
+              titulo="Patagonia" precio="$980 USD" link="/precios">
+            </app-destino-card>
+          </div>
+          <div class="col-6" data-aos="fade-up" data-aos-delay="200">
+            <app-destino-card img="assets/rio-de-janeiro.webp" alt="Río de Janeiro"
+              badge="Sol y Playa" badgeClass="bg-success"
+              titulo="Río de Janeiro" precio="$850 USD" link="/precios">
+            </app-destino-card>
+          </div>
+          <div class="col-6" data-aos="fade-up" data-aos-delay="300">
+            <app-destino-card img="assets/cataratas-iguazu.webp" alt="Cataratas del Iguazú"
+              badge="Naturaleza" badgeClass="bg-primary"
+              titulo="Cataratas del Iguazú" precio="$620 USD" link="/precios">
+            </app-destino-card>
+          </div>
+          <div class="col-6" data-aos="fade-up" data-aos-delay="400">
+            <app-destino-card img="assets/buenos-aires.webp" alt="Buenos Aires"
+              badge="Cultural" badgeClass="bg-warning text-dark"
+              titulo="Buenos Aires" precio="$490 USD" link="/precios">
+            </app-destino-card>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a routerLink="/destinos" class="btn btn-outline-primary">Ver todos los destinos</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTADOR ANIMADO -->
+<section class="counter-section-vm" aria-label="Estadísticas">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3 counter-item-vm">
+        <i class="bi bi-airplane counter-icon-vm"></i>
+        <div class="counter-num-vm"><span data-count="12500">0</span><span class="counter-suf-vm">+</span></div>
+        <p class="counter-lbl-vm">Viajeros felices</p>
+      </div>
+      <div class="col-6 col-md-3 counter-item-vm">
+        <i class="bi bi-globe2 counter-icon-vm"></i>
+        <div class="counter-num-vm"><span data-count="85">0</span><span class="counter-suf-vm">+</span></div>
+        <p class="counter-lbl-vm">Destinos disponibles</p>
+      </div>
+      <div class="col-6 col-md-3 counter-item-vm">
+        <i class="bi bi-star-fill counter-icon-vm"></i>
+        <div class="counter-num-vm"><span data-count="4">0</span><span class="counter-suf-vm">.9</span></div>
+        <p class="counter-lbl-vm">Calificación promedio</p>
+      </div>
+      <div class="col-6 col-md-3 counter-item-vm">
+        <i class="bi bi-trophy-fill counter-icon-vm"></i>
+        <div class="counter-num-vm"><span data-count="15">0</span><span class="counter-suf-vm">+</span></div>
+        <p class="counter-lbl-vm">Años de experiencia</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ ELEGIRNOS -->
+<section class="py-5" aria-labelledby="features-title">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-eyebrow">Nuestras ventajas</span>
+      <h2 id="features-title">¿Por qué elegirnos?</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body text-center p-4">
+            <i class="bi bi-shield-check text-primary fs-1 mb-3 d-block"></i>
+            <h5>Viaje garantizado</h5>
+            <p class="text-muted">Todos nuestros paquetes incluyen garantía de cancelación y asistencia 24/7 durante tu viaje.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body text-center p-4">
+            <i class="bi bi-credit-card text-primary fs-1 mb-3 d-block"></i>
+            <h5>Precio justo</h5>
+            <p class="text-muted">Encontramos las mejores tarifas y te ofrecemos planes de financiación sin interés.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body text-center p-4">
+            <i class="bi bi-map text-primary fs-1 mb-3 d-block"></i>
+            <h5>Itinerarios a medida</h5>
+            <p class="text-muted">Cada viaje es personalizado según tus preferencias, tiempos y presupuesto.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS — Bootstrap Carousel -->
+<section class="py-5 bg-body-secondary" aria-labelledby="testimonios-title">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-eyebrow">Lo que dicen</span>
+      <h2 id="testimonios-title">Testimonios de Viajeros</h2>
+    </div>
+    <div id="carouselTestimonios" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="testimonio-card-vm card border-0 shadow-sm mx-auto">
+            <div class="card-body text-center p-4">
+              <div class="testimonio-stars mb-3">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+              <p class="testimonio-quote mb-4">"El viaje a Machu Picchu superó todas mis expectativas. La organización fue impecable y el guía extraordinario."</p>
+              <div class="testimonio-avatar mb-2">M</div>
+              <strong>María González</strong><br>
+              <small class="text-muted">Buenos Aires, Argentina</small>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="testimonio-card-vm card border-0 shadow-sm mx-auto">
+            <div class="card-body text-center p-4">
+              <div class="testimonio-stars mb-3">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+              <p class="testimonio-quote mb-4">"Patagonia fue una experiencia transformadora. ViajesMundo gestionó todo perfectamente: alojamiento, traslados y actividades."</p>
+              <div class="testimonio-avatar mb-2">C</div>
+              <strong>Carlos Herrera</strong><br>
+              <small class="text-muted">Córdoba, Argentina</small>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="testimonio-card-vm card border-0 shadow-sm mx-auto">
+            <div class="card-body text-center p-4">
+              <div class="testimonio-stars mb-3">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+              </div>
+              <p class="testimonio-quote mb-4">"Las Cataratas del Iguazú me dejaron sin palabras. El paquete familiar fue perfecto para nosotros."</p>
+              <div class="testimonio-avatar mb-2">L</div>
+              <strong>Laura Martínez</strong><br>
+              <small class="text-muted">Rosario, Argentina</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselTestimonios" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselTestimonios" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+      <div class="carousel-indicators position-static mt-3">
+        <button type="button" data-bs-target="#carouselTestimonios" data-bs-slide-to="0" class="active bg-primary" aria-current="true"></button>
+        <button type="button" data-bs-target="#carouselTestimonios" data-bs-slide-to="1" class="bg-primary"></button>
+        <button type="button" data-bs-target="#carouselTestimonios" data-bs-slide-to="2" class="bg-primary"></button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<!-- Slide turístico personalizado — consigna punto 1 -->
+<div class="slide-destinos-vm" aria-label="Slide de destinos turísticos">
+
+  <!-- Track de slides: solo muestra el activo con fade -->
+  @for (destino of destinos; track destino.nombre; let i = $index) {
+    <div class="slide-destinos-vm__item" [class.active]="i === indiceActual()" aria-hidden="{{ i !== indiceActual() }}">
+      <img [src]="destino.img" [alt]="destino.nombre" loading="lazy">
+      <div class="slide-destinos-vm__caption">
+        <h3>{{ destino.nombre }}</h3>
+        <p>{{ destino.descripcion }}</p>
+      </div>
+    </div>
+  }
+
+  <!-- Botón anterior -->
+  <button class="slide-destinos-vm__btn slide-destinos-vm__btn--prev"
+          (click)="anterior()"
+          aria-label="Destino anterior">
+    <i class="bi bi-chevron-left"></i>
+  </button>
+
+  <!-- Botón siguiente -->
+  <button class="slide-destinos-vm__btn slide-destinos-vm__btn--next"
+          (click)="siguiente()"
+          aria-label="Destino siguiente">
+    <i class="bi bi-chevron-right"></i>
+  </button>
+
+  <!-- Indicadores / dots -->
+  <div class="slide-destinos-vm__dots" role="tablist">
+    @for (destino of destinos; track destino.nombre; let i = $index) {
+      <button
+        class="slide-destinos-vm__dot"
+        [class.active]="i === indiceActual()"
+        (click)="irA(i)"
+        [attr.aria-label]="'Ir a ' + destino.nombre"
+        role="tab">
+      </button>
+    }
+  </div>
+</div>

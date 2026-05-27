@@ -1,0 +1,13 @@
+<div class="destino-card-vm" [class.destino-card-vm--featured]="featured">
+  <img [src]="img" [alt]="alt"
+       class="destino-card-vm__img"
+       [style.height]="featured ? '440px' : '220px'">
+  <div class="destino-card-vm__overlay">
+    <span class="badge mb-1" [class]="badgeClass">{{ badge }}</span>
+    <h5 class="destino-card-vm__title">{{ titulo }}</h5>
+    <div class="d-flex justify-content-between align-items-center">
+      <span class="destino-card-vm__price">{{ precio }}</span>
+      <a [routerLink]="link" class="btn btn-warning btn-sm">Ver plan</a>
+    </div>
+  </div>
+</div>

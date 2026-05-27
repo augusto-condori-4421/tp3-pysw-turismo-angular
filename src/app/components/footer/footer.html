@@ -1,0 +1,80 @@
+<footer class="footer-vm py-5" role="contentinfo">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Marca -->
+      <div class="col-lg-4">
+        <a routerLink="/" class="d-flex align-items-center gap-2 text-decoration-none mb-3">
+          <img src="assets/logo.webp" alt="ViajesMundo" class="brand-logo-img">
+          <span class="brand-name fs-5">Viajes<span>Mundo</span></span>
+        </a>
+        <p class="small">Tu compañía de confianza para explorar el mundo. Más de 15 años conectando personas con experiencias únicas.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-sprite-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-sprite-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-sprite-link" aria-label="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-sprite-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-sprite-link" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Links Destinos -->
+      <div class="col-6 col-lg-2">
+        <h6>Destinos</h6>
+        <ul class="list-unstyled small">
+          <li><a routerLink="/destinos">Machu Picchu</a></li>
+          <li><a routerLink="/destinos">Patagonia</a></li>
+          <li><a routerLink="/destinos">Cataratas del Iguazú</a></li>
+          <li><a routerLink="/destinos">Río de Janeiro</a></li>
+          <li><a routerLink="/destinos">Buenos Aires</a></li>
+        </ul>
+      </div>
+
+      <!-- Links Empresa -->
+      <div class="col-6 col-lg-2">
+        <h6>Empresa</h6>
+        <ul class="list-unstyled small">
+          <li><a routerLink="/agencias">Nuestros agentes</a></li>
+          <li><a routerLink="/precios">Planes y precios</a></li>
+          <li><a routerLink="/blog">Blog de viajes</a></li>
+          <li><a routerLink="/contacto">Contacto</a></li>
+          <li><a routerLink="/reservas">Reservas</a></li>
+          <li><a routerLink="/juego">Juego Memoria</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter + Mapa -->
+      <div class="col-lg-4">
+        <h6>Newsletter</h6>
+        <p class="small">Suscríbete y recibe ofertas exclusivas y novedades.</p>
+        <form (submit)="onNewsletter($event)" novalidate>
+          @if (!newsletterEnviado) {
+            <div class="input-group mb-2">
+              <input type="email" class="form-control" placeholder="tu@email.com" required aria-label="Email newsletter">
+              <button class="btn btn-primary" type="submit">Suscribirme</button>
+            </div>
+          } @else {
+            <div class="text-success small">
+              <i class="bi bi-check-circle me-1"></i>¡Gracias por suscribirte!
+            </div>
+          }
+        </form>
+        <div class="map-container mt-3">
+          <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-65.3200%2C-24.2100%2C-65.2900%2C-24.1800&layer=mapnik"
+            title="Ubicación oficina Jujuy"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center mt-4 pt-3 small">
+      <p class="mb-0">© {{ anio }} ViajesMundo. Todos los derechos reservados.</p>
+      <p class="mb-0">UNJu — Facultad de Ingeniería</p>
+    </div>
+  </div>
+</footer>

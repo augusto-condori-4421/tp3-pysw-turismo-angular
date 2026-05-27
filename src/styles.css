@@ -1,1 +1,5 @@
-/* You can add global styles to this file, and also import other style files */
+/* ================================================
+   ViajesMundo — Estilos globales
+   Importa custom.css del TP2 adaptado para Angular
+================================================ */
+@import url('./styles/custom.css');

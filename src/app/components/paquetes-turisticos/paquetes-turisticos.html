@@ -1,0 +1,122 @@
+<!-- PAQUETES TURÍSTICOS — consigna punto 2 -->
+<section class="py-5" aria-labelledby="paquetes-title">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-eyebrow">Nuestros paquetes</span>
+      <h2 id="paquetes-title">Paquetes Turísticos</h2>
+      <p class="text-muted">Elegí tu paquete y reservalo con un solo clic.</p>
+    </div>
+
+    <!-- Grid de cards de paquetes -->
+    <div class="row g-4">
+      @for (paquete of paquetes; track paquete.id) {
+        <div class="col-sm-6 col-lg-4" data-aos="fade-up">
+          <div class="card h-100 border-0 shadow-sm paquete-card-vm">
+            <img [src]="paquete.img" [alt]="paquete.nombre" class="card-img-top">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ paquete.nombre }}</h5>
+              <p class="card-text text-muted flex-grow-1">{{ paquete.descripcion }}</p>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="fs-5 fw-bold text-primary">{{ paquete.precio | currency:'ARS':'symbol':'1.0-0' }}</span>
+                <button class="btn btn-primary" (click)="reservar(paquete)">
+                  <i class="bi bi-cart-plus me-1"></i>Reservar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Botón para ver carrito -->
+    <div class="text-center mt-4">
+      <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalCarrito">
+        <i class="bi bi-cart3 me-2"></i>Ver carrito
+        @if (carrito.cantidadTotal() > 0) {
+          <span class="badge bg-danger ms-1">{{ carrito.cantidadTotal() }}</span>
+        }
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL CARRITO — Bootstrap Modal -->
+<div class="modal fade" id="modalCarrito" tabindex="-1" aria-labelledby="modalCarritoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="modalCarritoLabel">
+          <i class="bi bi-cart3 me-2"></i>Carrito de Paquetes
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        @if (carrito.items().length === 0) {
+          <!-- Carrito vacío -->
+          <div class="text-center py-4 text-muted">
+            <i class="bi bi-cart-x" style="font-size:3rem;"></i>
+            <p class="mt-2">Tu carrito está vacío. ¡Elegí un paquete!</p>
+          </div>
+        } @else {
+          <!-- Lista de ítems -->
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Paquete</th>
+                  <th class="text-center">Cantidad</th>
+                  <th class="text-end">Subtotal</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of carrito.items(); track item.paqueteId) {
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <img [src]="item.img" [alt]="item.nombre"
+                             style="width:50px;height:40px;object-fit:cover;border-radius:.375rem;">
+                        <span class="fw-semibold">{{ item.nombre }}</span>
+                      </div>
+                    </td>
+                    <td class="text-center" style="width:130px;">
+                      <div class="input-group input-group-sm justify-content-center" style="width:110px;margin:auto;">
+                        <button class="btn btn-outline-secondary" (click)="carrito.modificarCantidad(item.paqueteId, item.cantidad - 1)">-</button>
+                        <input type="number" class="form-control text-center" [value]="item.cantidad" min="1"
+                               (change)="carrito.modificarCantidad(item.paqueteId, +$any($event.target).value)">
+                        <button class="btn btn-outline-secondary" (click)="carrito.modificarCantidad(item.paqueteId, item.cantidad + 1)">+</button>
+                      </div>
+                    </td>
+                    <td class="text-end fw-bold">
+                      {{ item.precio * item.cantidad | currency:'ARS':'symbol':'1.0-0' }}
+                    </td>
+                    <td class="text-end">
+                      <button class="btn btn-sm btn-outline-danger" (click)="carrito.eliminar(item.paqueteId)" aria-label="Eliminar">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Total -->
+          <div class="d-flex justify-content-between align-items-center border-top pt-3">
+            <span class="fs-5 fw-bold">Total:</span>
+            <span class="fs-4 fw-bold text-primary">{{ carrito.precioTotal() | currency:'ARS':'symbol':'1.0-0' }}</span>
+          </div>
+        }
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-danger" (click)="carrito.vaciar()" [disabled]="carrito.items().length === 0">
+          <i class="bi bi-trash me-1"></i>Vaciar carrito
+        </button>
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Seguir eligiendo</button>
+        <button class="btn btn-primary" [disabled]="carrito.items().length === 0" data-bs-dismiss="modal">
+          <i class="bi bi-check-circle me-1"></i>Confirmar reserva
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
