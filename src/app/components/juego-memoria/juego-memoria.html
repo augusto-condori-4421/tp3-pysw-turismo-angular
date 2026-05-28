@@ -11,7 +11,7 @@
       <div class="badge bg-primary fs-6 px-3 py-2">
         <i class="bi bi-arrow-repeat me-1"></i>Intentos: {{ intentos() }}
       </div>
-      <div class="badge bg-secondary fs-6 px-3 py-2" [class.bg-danger]="intentosRestantes <= 5">
+      <div class="badge bg-light fs-6 px-3 py-2 text-dark" [class.bg-danger]="intentosRestantes <= 5">
         <i class="bi bi-hourglass-split me-1"></i>Restantes: {{ intentosRestantes }}
       </div>
     </div>
@@ -23,7 +23,7 @@
           <i class="bi bi-play-fill me-1"></i>Iniciar juego
         </button>
       } @else {
-        <button class="btn btn-outline-secondary" (click)="iniciar()">
+        <button class="btn btn-outline-primary" (click)="iniciar()">
           <i class="bi bi-arrow-clockwise me-1"></i>Reiniciar
         </button>
       }

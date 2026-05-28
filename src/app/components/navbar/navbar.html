@@ -18,12 +18,19 @@
     <div class="collapse navbar-collapse" id="navContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-        <!-- Destinos con mega-menu -->
+        <!-- Destinos: link navega, botón despliega -->
         <li class="nav-item dropdown-mega">
-          <a class="nav-link" routerLinkActive="active" routerLink="/destinos"
-             (click)="toggleMega('destinos'); $event.stopPropagation()">
-            Destinos <i class="bi bi-chevron-down small"></i>
-          </a>
+          <div class="d-flex align-items-center">
+            <a class="nav-link pe-1" routerLinkActive="active" routerLink="/destinos">
+              Destinos
+            </a>
+            <button class="mega-toggle-btn"
+                    [class.open]="megaAbierto() === 'destinos'"
+                    (click)="toggleMega('destinos'); $event.stopPropagation()"
+                    aria-label="Desplegar menú destinos">
+              <i class="bi bi-chevron-down"></i>
+            </button>
+          </div>
           <div class="mega-menu" [class.d-none]="megaAbierto() !== 'destinos'">
             <div>
               <h6>Por Tipo</h6>
@@ -53,12 +60,19 @@
           </div>
         </li>
 
-        <!-- Agencias -->
+        <!-- Agencias: link navega, botón despliega -->
         <li class="nav-item dropdown-mega">
-          <a class="nav-link" routerLinkActive="active" routerLink="/agencias"
-             (click)="toggleMega('agencias'); $event.stopPropagation()">
-            Agencias <i class="bi bi-chevron-down small"></i>
-          </a>
+          <div class="d-flex align-items-center">
+            <a class="nav-link pe-1" routerLinkActive="active" routerLink="/agencias">
+              Agencias
+            </a>
+            <button class="mega-toggle-btn"
+                    [class.open]="megaAbierto() === 'agencias'"
+                    (click)="toggleMega('agencias'); $event.stopPropagation()"
+                    aria-label="Desplegar menú agencias">
+              <i class="bi bi-chevron-down"></i>
+            </button>
+          </div>
           <div class="mega-menu" [class.d-none]="megaAbierto() !== 'agencias'">
             <div>
               <h6>Nuestros Agentes</h6>
@@ -77,12 +91,19 @@
           </div>
         </li>
 
-        <!-- Precios -->
+        <!-- Precios: link navega, botón despliega -->
         <li class="nav-item dropdown-mega">
-          <a class="nav-link" routerLinkActive="active" routerLink="/precios"
-             (click)="toggleMega('precios'); $event.stopPropagation()">
-            Precios <i class="bi bi-chevron-down small"></i>
-          </a>
+          <div class="d-flex align-items-center">
+            <a class="nav-link pe-1" routerLinkActive="active" routerLink="/precios">
+              Precios
+            </a>
+            <button class="mega-toggle-btn"
+                    [class.open]="megaAbierto() === 'precios'"
+                    (click)="toggleMega('precios'); $event.stopPropagation()"
+                    aria-label="Desplegar menú precios">
+              <i class="bi bi-chevron-down"></i>
+            </button>
+          </div>
           <div class="mega-menu" [class.d-none]="megaAbierto() !== 'precios'">
             <div>
               <h6>Planes</h6>
@@ -93,10 +114,10 @@
               </ul>
             </div>
             <div>
-              <h6>Comparar</h6>
+              <h6>Paquetes</h6>
               <ul>
                 <li><a routerLink="/precios">Comparador</a></li>
-                <li><a routerLink="/precios">Ofertas del mes</a></li>
+                <li><a routerLink="/precios">Paquetes turísticos</a></li>
               </ul>
             </div>
           </div>
@@ -142,8 +163,10 @@
           <i class="bi bi-facebook me-1"></i>Iniciar sesión
         </a>
 
-        <!-- Reservar -->
-        <a routerLink="/contacto" class="btn btn-primary btn-sm">Reservar ahora</a>
+        <!-- Reservar → lleva a precios donde está el carrito -->
+        <a routerLink="/precios" class="btn btn-warning btn-sm fw-semibold">
+          <i class="bi bi-cart-plus me-1"></i>Reservar ahora
+        </a>
       </div>
     </div>
   </div>

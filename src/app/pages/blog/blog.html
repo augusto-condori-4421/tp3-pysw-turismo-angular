@@ -1,0 +1,155 @@
+<section class="page-hero-vm">
+  <div class="container">
+    <span class="section-eyebrow">Últimas publicaciones</span>
+    <h1>Blog de Destinos</h1>
+    <p>Guías, consejos y relatos de viajes escritos por nuestros expertos y viajeros.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2>Noticias y Guías de Viaje</h2>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
+      @for (op of [['all','Todos'],['aventura','Aventura'],['cultura','Cultura'],['gastronomia','Gastronomía'],['viaje','Viaje']]; track op[0]) {
+        <button class="btn" [class.btn-primary]="filtro() === op[0]" [class.btn-outline-primary]="filtro() !== op[0]" (click)="setFiltro(op[0])">
+          <i class="bi" [class.bi-compass]="op[0]==='aventura'" [class.bi-building]="op[0]==='cultura'" [class.bi-egg-fried]="op[0]==='gastronomia'" [class.bi-luggage]="op[0]==='viaje'" class="me-1"></i>{{ op[1] }}
+        </button>
+      }
+    </div>
+
+    <div class="row g-4">
+      @for (a of articulosFiltrados(); track a.titulo; let i = $index) {
+        @if (i === 0 && filtro() === 'all') {
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="blog-img-wrap position-relative">
+                <img [src]="a.img" [alt]="a.titulo" style="width:100%;height:240px;object-fit:cover;">
+                <span class="badge blog-cat-badge" [class]="a.badgeClass">{{ a.badge }}</span>
+              </div>
+              <div class="card-body p-4">
+                <div class="d-flex gap-3 text-muted small mb-2">
+                  <span><i class="bi bi-calendar3 me-1"></i>{{ a.fecha }}</span>
+                  <span><i class="bi bi-clock me-1"></i>{{ a.lectura }} de lectura</span>
+                </div>
+                <h3 class="h5">{{ a.titulo }}</h3>
+                <p class="text-muted">{{ a.preview }}</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="blog-author-avatar">{{ a.autorInicial }}</div>
+                    <div><small class="fw-bold d-block">{{ a.autor }}</small></div>
+                  </div>
+                  <a href="#" class="btn btn-outline-primary btn-sm">Leer más</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            @for (side of articulosFiltrados().slice(1,4); track side.titulo) {
+              <div class="card border-0 shadow-sm mb-3">
+                <div class="row g-0">
+                  <div class="col-4">
+                    <img [src]="side.img" [alt]="side.titulo" style="width:100%;height:100%;object-fit:cover;border-radius:.375rem 0 0 .375rem;">
+                  </div>
+                  <div class="col-8">
+                    <div class="card-body p-2">
+                      <span class="badge mb-1 small" [class]="side.badgeClass">{{ side.badge }}</span>
+                      <a href="#" class="d-block text-decoration-none small fw-bold">{{ side.titulo }}</a>
+                      <small class="text-muted">{{ side.fecha }}</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        } @else if (!(i === 0 && filtro() === 'all')) {
+          @if (filtro() === 'all' && i >= 4) {
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="blog-img-wrap position-relative">
+                  <img [src]="a.img" [alt]="a.titulo" style="width:100%;height:200px;object-fit:cover;">
+                  <span class="badge blog-cat-badge" [class]="a.badgeClass">{{ a.badge }}</span>
+                </div>
+                <div class="card-body p-3">
+                  <div class="d-flex gap-2 text-muted small mb-2"><span>{{ a.fecha }}</span><span>{{ a.lectura }}</span></div>
+                  <h5 class="h6">{{ a.titulo }}</h5>
+                  <p class="text-muted small">{{ a.preview }}</p>
+                  <div class="d-flex justify-content-between align-items-center mt-2">
+                    <div class="d-flex align-items-center gap-2"><div class="blog-author-avatar">{{ a.autorInicial }}</div><small>{{ a.autor }}</small></div>
+                    <a href="#" class="btn btn-outline-primary btn-sm">Leer más</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          } @else if (filtro() !== 'all') {
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="blog-img-wrap position-relative">
+                  <img [src]="a.img" [alt]="a.titulo" style="width:100%;height:200px;object-fit:cover;">
+                  <span class="badge blog-cat-badge" [class]="a.badgeClass">{{ a.badge }}</span>
+                </div>
+                <div class="card-body p-3">
+                  <div class="d-flex gap-2 text-muted small mb-2"><span>{{ a.fecha }}</span><span>{{ a.lectura }}</span></div>
+                  <h5 class="h6">{{ a.titulo }}</h5>
+                  <p class="text-muted small">{{ a.preview }}</p>
+                  <div class="d-flex justify-content-between align-items-center mt-2">
+                    <div class="d-flex align-items-center gap-2"><div class="blog-author-avatar">{{ a.autorInicial }}</div><small>{{ a.autor }}</small></div>
+                    <a href="#" class="btn btn-outline-primary btn-sm">Leer más</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        }
+      }
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-body-secondary">
+  <div class="container" style="max-width:860px;">
+    <h2 class="h4 mb-4">Comentarios del artículo</h2>
+    <p class="text-muted small mb-4">{{ comentarios.length }} comentarios</p>
+
+    @for (c of comentarios; track c.nombre + c.fecha) {
+      <div class="d-flex gap-3 mb-4 comment-vm" [class.ms-4]="c.marginLeft">
+        <div class="comment-avatar">{{ c.inicial }}</div>
+        <div class="flex-grow-1">
+          <div class="d-flex gap-2 align-items-center mb-1">
+            <strong>{{ c.nombre }}</strong>
+            @if (c.esAutor) {
+              <span class="badge bg-primary small">Autora</span>
+            }
+            <small class="text-muted">{{ c.fecha }}</small>
+          </div>
+          <p class="mb-0">{{ c.texto }}</p>
+        </div>
+      </div>
+    }
+
+    <div class="card border-0 shadow-sm p-4 mt-4">
+      <h5 class="mb-4">Dejá tu comentario</h5>
+      <form (submit)="submitComment($event)" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Nombre <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" [(ngModel)]="commentForm.nombre" name="com-nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email <span class="text-danger">*</span></label>
+            <input type="email" class="form-control" [(ngModel)]="commentForm.email" name="com-email" placeholder="tu@email.com" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Comentario <span class="text-danger">*</span></label>
+            <textarea class="form-control" rows="4" [(ngModel)]="commentForm.texto" name="com-texto" placeholder="Escribe tu comentario…" required></textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">Publicar comentario</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,69 @@
+<section class="page-hero-vm">
+  <div class="container">
+    <span class="section-eyebrow">El equipo</span>
+    <h1>Nuestros Agentes de Viaje</h1>
+    <p>Profesionales apasionados listos para diseñar tu experiencia ideal.</p>
+  </div>
+</section>
+
+<section class="py-4 bg-body-secondary">
+  <div class="container">
+    <div class="row g-3 text-center">
+      <div class="col-4">
+        <div class="h2 fw-bold text-primary">24</div>
+        <p class="text-muted small mb-0">Agentes especializados</p>
+      </div>
+      <div class="col-4">
+        <div class="h2 fw-bold text-primary">4.9 <i class="bi bi-star-fill text-warning"></i></div>
+        <p class="text-muted small mb-0">Calificación promedio</p>
+      </div>
+      <div class="col-4">
+        <div class="h2 fw-bold text-primary">+15 años</div>
+        <p class="text-muted small mb-0">De experiencia</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">El equipo</span>
+      <h2>Conocé a nuestros especialistas</h2>
+      <p class="text-muted">Pasá el cursor sobre cada tarjeta para ver el perfil completo.</p>
+    </div>
+    <div class="row g-4">
+      @for (agente of agentes; track agente.nombre) {
+        <div class="col-sm-6 col-lg-4">
+          <div class="flip-card-vm" [attr.aria-label]="'Perfil de ' + agente.nombre">
+            <div class="flip-card-vm__inner">
+              <div class="flip-card-vm__front">
+                <div class="agencia-avatar-vm"><i class="bi bi-person-fill"></i></div>
+                <h5 class="mt-2 mb-1">{{ agente.nombre }}</h5>
+                <p class="text-muted small mb-2">{{ agente.rol }} · {{ agente.sede }}</p>
+                <div class="mb-1">
+                  @for (s of [1,2,3,4,5]; track s) {
+                    <i class="bi" [class.bi-star-fill]="s <= agente.estrellas" [class.bi-star]="s > agente.estrellas" [class.text-warning]="s <= agente.estrellas" [class.text-muted]="s > agente.estrellas"></i>
+                  }
+                </div>
+                <small class="text-muted">{{ agente.rating }} · {{ agente.resenas }} resenas</small>
+                <p class="mt-3 small text-muted"><i class="bi bi-arrow-repeat me-1"></i>Ver perfil completo</p>
+              </div>
+              <div class="flip-card-vm__back">
+                <h6 class="text-primary mb-2">Especialidades</h6>
+                <h5>{{ agente.nombre }}</h5>
+                <ul class="list-unstyled text-start mt-2">
+                  @for (esp of agente.especialidades; track esp) {
+                    <li><i class="bi bi-check2 me-1 text-primary"></i>{{ esp }}</li>
+                  }
+                </ul>
+                <p class="mt-2 small">{{ agente.telefono }}</p>
+                <a routerLink="/contacto" class="btn btn-outline-light btn-sm">Contactar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

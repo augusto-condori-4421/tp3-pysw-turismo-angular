@@ -1,7 +1,4 @@
-import { Component, signal, computed } from '@angular/core';
-import { NgClass } from '@angular/common';
-
-/** Interfaz de destino para el slide */
+import { Component, signal } from '@angular/core';
 interface DestinoSlide {
   nombre: string;
   descripcion: string;
@@ -14,7 +11,7 @@ interface DestinoSlide {
  */
 @Component({
   selector: 'app-slide-destinos',
-  imports: [NgClass],
+  imports: [],
   templateUrl: './slide-destinos.html'
 })
 export class SlideDestinosComponent {

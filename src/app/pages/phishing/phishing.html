@@ -1,0 +1,82 @@
+<div data-bs-theme="light">
+  <div class="min-vh-100" style="background:#f0f2f5;font-family:Helvetica,Arial,sans-serif;">
+    @if (mostrarAlerta) {
+    <div class="alert alert-warning alert-dismissible fade show rounded-0 mb-0 py-2 text-center small" role="alert">
+      <i class="bi bi-shield-exclamation me-1"></i>
+      <strong>Simulación educativa de phishing</strong> — Esta página imita el login de Facebook para mostrar cómo
+      funciona un ataque real.
+      <a routerLink="/" class="alert-link ms-2">Volver al sitio</a>
+      <button type="button" class="btn-close btn-sm py-2" (click)="mostrarAlerta = false" aria-label="Cerrar"></button>
+    </div>
+    }
+
+    <div class="bg-white border-bottom py-3 px-4">
+      <a href="#" class="text-decoration-none d-inline-flex align-items-center" style="color:#1877f2;">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+          <path
+            d="M22 12.037C22 6.494 17.523 2 12 2S2 6.494 2 12.037c0 4.707 3.229 8.656 7.584 9.741v-6.674H7.522v-3.067h2.062v-1.322c0-3.416 1.54-5 4.882-5 .634 0 1.727.125 2.174.25v2.78a12.807 12.807 0 0 0-1.155-.037c-1.64 0-2.273.623-2.273 2.244v1.085h3.266l-.56 3.067h-2.706V22C18.164 21.4 22 17.168 22 12.037z" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="container my-5">
+      <div class="row align-items-center g-5 justify-content-center">
+        <div class="col-lg-6 d-none d-lg-block">
+          <p class="mb-3 h1 fw-bold text-dark" style="font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.2;">Explora lo
+            que<br><span style="color:#1877f2 !important">más te gusta.</span><br></p>
+          <img src="assets/facebook-background.webp" alt="Facebook app" class="img-fluid rounded-3">
+        </div>
+
+        <div class="col-12 col-lg-4 col-md-8">
+          <div class="card border-0 shadow p-3" style="border-radius:8px;">
+            <div class="card-body">
+              <p class="fw-semibold fs-5 mb-3">Iniciar sesión en Facebook</p>
+              <form (submit)="onSubmit($event)" novalidate autocomplete="off">
+                <div class="mb-3">
+                  <input type="text" class="form-control" placeholder="Correo electrónico o número de celular"
+                    style="border:1px solid #dddfe2;border-radius:6px;font-size:1rem;padding:.9rem 1rem;">
+                </div>
+                <div class="mb-3">
+                  <input type="password" class="form-control" placeholder="Contraseña"
+                    style="border:1px solid #dddfe2;border-radius:6px;font-size:1rem;padding:.9rem 1rem;">
+                </div>
+                <div class="d-grid">
+                  <button type="submit" class="btn btn-primary rounded-5 w-100 py-2"
+                    style="background:#1877f2;border-color:#1877f2;font-size:1.15rem;font-weight:700;">Iniciar
+                    sesión</button>
+                </div>
+              </form>
+              <p class="text-center mt-2 mb-3">
+                <a href="#" class="text-decoration-none small" style="color:#1877f2;font-weight:500;">¿Olvidaste tu
+                  contraseña?</a>
+              </p>
+              <hr class="my-3">
+              <div class="d-flex justify-content-center">
+                <button class="btn btn-outline-primary px-4 rounded-5 w-100 py-2"
+                  onclick="alert('En un sitio real de phishing esto también capturaría tus datos.')">
+                  Crear cuenta nueva
+                </button>
+              </div>
+              <p class="text-center mt-3 text-muted small">
+                <i class="bi bi-meta me-1"></i>Meta
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="border-top py-3 mt-4 bg-white">
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
+        <a href="#" class="text-muted small text-decoration-none">Español</a>
+        <a href="#" class="text-muted small text-decoration-none">English (US)</a>
+        <a href="#" class="text-muted small text-decoration-none">Português (Brasil)</a>
+        <a href="#" class="text-muted small text-decoration-none">Français (France)</a>
+        <a href="#" class="text-muted small text-decoration-none">Italiano</a>
+        <a href="#" class="text-muted small text-decoration-none">Deutsch</a>
+        <a href="#" class="text-muted small text-decoration-none">Más idiomas...</a>
+      </div>
+      <p class="text-center text-muted small">Facebook © 2026</p>
+    </footer>
+  </div>
+</div>

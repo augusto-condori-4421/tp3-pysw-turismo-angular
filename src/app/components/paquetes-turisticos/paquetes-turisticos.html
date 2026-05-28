@@ -81,10 +81,10 @@
                     </td>
                     <td class="text-center" style="width:130px;">
                       <div class="input-group input-group-sm justify-content-center" style="width:110px;margin:auto;">
-                        <button class="btn btn-outline-secondary" (click)="carrito.modificarCantidad(item.paqueteId, item.cantidad - 1)">-</button>
+                        <button class="btn btn-outline-primary" (click)="carrito.modificarCantidad(item.paqueteId, item.cantidad - 1)">-</button>
                         <input type="number" class="form-control text-center" [value]="item.cantidad" min="1"
                                (change)="carrito.modificarCantidad(item.paqueteId, +$any($event.target).value)">
-                        <button class="btn btn-outline-secondary" (click)="carrito.modificarCantidad(item.paqueteId, item.cantidad + 1)">+</button>
+                        <button class="btn btn-outline-primary" (click)="carrito.modificarCantidad(item.paqueteId, item.cantidad + 1)">+</button>
                       </div>
                     </td>
                     <td class="text-end fw-bold">

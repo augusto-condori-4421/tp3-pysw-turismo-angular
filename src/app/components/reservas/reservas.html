@@ -1,0 +1,183 @@
+<section class="page-hero-vm">
+  <div class="container">
+    <span class="section-eyebrow">Reservas</span>
+    <h1>Sistema de Reservas Turísticas</h1>
+    <p>Gestioná tus reservas con descuentos por categoría.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm p-4">
+          <h3 class="h5 mb-4">{{ editandoId() !== null ? 'Editar' : 'Nueva' }} Reserva</h3>
+
+          <form #reservaForm="ngForm" (ngSubmit)="onSubmit()" novalidate>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">DNI <span class="text-danger">*</span></label>
+                <input type="number" name="dni" class="form-control" [class.is-invalid]="submitted() && !form.dni" [(ngModel)]="form.dni" placeholder="Número de documento" required>
+                @if (submitted() && !form.dni) {
+                  <div class="invalid-feedback">Campo requerido.</div>
+                }
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Email <span class="text-danger">*</span></label>
+                <input type="email" name="email" class="form-control" [class.is-invalid]="submitted() && !form.email" [(ngModel)]="form.email" placeholder="tu@email.com" required>
+                @if (submitted() && !form.email) {
+                  <div class="invalid-feedback">Campo requerido.</div>
+                }
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Destino <span class="text-danger">*</span></label>
+                <select name="destino" class="form-select" [class.is-invalid]="submitted() && !form.destino" [(ngModel)]="form.destino" required>
+                  <option value="">Seleccioná un destino…</option>
+                  <option>Machu Picchu</option>
+                  <option>Patagonia</option>
+                  <option>Cataratas del Iguazú</option>
+                  <option>Río de Janeiro</option>
+                  <option>Buenos Aires</option>
+                  <option>Cusco</option>
+                  <option>Cartagena</option>
+                </select>
+                @if (submitted() && !form.destino) {
+                  <div class="invalid-feedback">Campo requerido.</div>
+                }
+              </div>
+
+              <div class="col-6">
+                <label class="form-label">Precio base <span class="text-danger">*</span></label>
+                <input type="number" name="precio" class="form-control" [class.is-invalid]="submitted() && !form.precio" [(ngModel)]="form.precio" placeholder="Ej: 450000" required min="1">
+                @if (submitted() && !form.precio) {
+                  <div class="invalid-feedback">Campo requerido.</div>
+                }
+              </div>
+
+              <div class="col-6">
+                <label class="form-label">Categoría <span class="text-danger">*</span></label>
+                <select name="categoria" class="form-select" [class.is-invalid]="submitted() && !form.categoriaTurista" [(ngModel)]="form.categoriaTurista" required>
+                  <option [ngValue]="null">Seleccioná…</option>
+                  @for (cat of categorias; track cat.codigo) {
+                    <option [ngValue]="cat.codigo">{{ cat.nombre }} ({{ cat.descuento }}% desc.)</option>
+                  }
+                </select>
+                @if (submitted() && !form.categoriaTurista) {
+                  <div class="invalid-feedback">Campo requerido.</div>
+                }
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Fecha de Reserva <span class="text-danger">*</span></label>
+                <input type="date" name="fecha" class="form-control" [class.is-invalid]="submitted() && !form.fechaReserva" [(ngModel)]="form.fechaReserva" required>
+                @if (submitted() && !form.fechaReserva) {
+                  <div class="invalid-feedback">Campo requerido.</div>
+                }
+              </div>
+            </div>
+
+            @if (mostrarTotal) {
+              <div class="alert alert-info mt-3 mb-0">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span>Precio final:</span>
+                  <span class="fs-5 fw-bold">{{ precioFinal() | currency:'ARS':'symbol':'1.0-0' }}</span>
+                </div>
+                <small class="d-block text-muted mt-1">
+                  @if (form.categoriaTurista) {
+                    Descuento aplicado: {{ categorias[form.categoriaTurista - 1]?.descuento }}%
+                  }
+                </small>
+              </div>
+            }
+
+            <div class="d-flex gap-2 mt-4">
+              <button type="submit" class="btn btn-primary flex-grow-1">
+                <i class="bi" [class.bi-plus-circle]="!editandoId()" [class.bi-check-circle]="editandoId()"></i>
+                {{ editandoId() !== null ? 'Guardar cambios' : 'Agregar reserva' }}
+              </button>
+              @if (editandoId() !== null) {
+                <button type="button" class="btn btn-outline-primary" (click)="resetForm()">Cancelar</button>
+              }
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm p-4">
+          <h3 class="h5 mb-4">Resumen Estadístico</h3>
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+              <div class="reserva-resumen-vm text-center p-3">
+                <h6 class="small text-uppercase">Estudiantes</h6>
+                <p class="display-6 fw-bold mb-0">{{ reservaService.resumen().totalEstudiantes }}</p>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="reserva-resumen-vm text-center p-3">
+                <h6 class="small text-uppercase">Jubilados</h6>
+                <p class="display-6 fw-bold mb-0">{{ reservaService.resumen().totalJubilados }}</p>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="reserva-resumen-vm text-center p-3">
+                <h6 class="small text-uppercase">Particulares</h6>
+                <p class="display-6 fw-bold mb-0">{{ reservaService.resumen().totalParticulares }}</p>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="reserva-resumen-vm text-center p-3">
+                <h6 class="small text-uppercase">Recaudado</h6>
+                <p class="display-6 fw-bold mb-0">{{ reservaService.resumen().totalRecaudado | currency:'ARS':'symbol':'1.0-0' }}</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="h5 mb-3">Tabla de Reservas</h3>
+          @if (reservaService.reservas().length === 0) {
+            <div class="text-center py-4 text-muted">
+              <i class="bi bi-inbox" style="font-size:2.5rem;"></i>
+              <p class="mt-2">No hay reservas registradas.</p>
+            </div>
+          } @else {
+            <div class="table-responsive">
+              <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                  <tr>
+                    <th>DNI</th>
+                    <th>Email</th>
+                    <th>Destino</th>
+                    <th>Fecha</th>
+                    <th>Precio Final</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (r of reservaService.reservas(); track r.id) {
+                    <tr>
+                      <td>{{ r.dni }}</td>
+                      <td><small>{{ r.email }}</small></td>
+                      <td>{{ r.destino }}</td>
+                      <td>{{ r.fechaReserva | date: 'dd/MM/yyyy' }}</td>
+                      <td class="fw-bold">{{ r.precioFinal | currency:'ARS':'symbol':'1.0-0' }}</td>
+                      <td class="text-end" style="width:100px;">
+                        <button class="btn btn-sm btn-outline-primary me-1" (click)="editar(r.id)" title="Editar">
+                          <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" (click)="eliminar(r.id)" title="Eliminar">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

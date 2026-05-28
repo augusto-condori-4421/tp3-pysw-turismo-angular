@@ -1,0 +1,91 @@
+<!-- PÁGINA DESTINOS — incluye slide-destinos (consigna punto 1) -->
+
+<!-- Hero -->
+<section class="page-hero-vm" aria-labelledby="destinos-page-title">
+  <div class="container">
+    <span class="section-eyebrow">Galería</span>
+    <h1 id="destinos-page-title">Destinos del Mundo</h1>
+    <p>Filtrá por categoría y encontrá el viaje que siempre soñaste.</p>
+  </div>
+</section>
+
+<!-- SLIDE DE DESTINOS — Consigna Punto 1 -->
+<section class="py-5 bg-body-secondary" aria-labelledby="slide-title">
+  <div class="container">
+    <div class="text-center mb-4" data-aos="fade-up">
+      <span class="section-eyebrow">Destacados</span>
+      <h2 id="slide-title">Slide de Destinos</h2>
+      <p class="text-muted">Navegá entre nuestros destinos con los botones o los puntos.</p>
+    </div>
+    <!-- Componente slide-destinos (consigna punto 1) -->
+    <app-slide-destinos></app-slide-destinos>
+  </div>
+</section>
+
+<!-- GALERÍA CON FILTROS -->
+<section class="py-5" aria-labelledby="galeria-title">
+  <div class="container">
+    <div class="text-center mb-4" data-aos="fade-up">
+      <span class="section-eyebrow">Explorá</span>
+      <h2 id="galeria-title">Galería de Destinos</h2>
+    </div>
+
+    <!-- Botones de filtro -->
+    <div class="d-flex flex-wrap gap-2 justify-content-center mb-4" role="group" aria-label="Filtros de categoría">
+      @for (opcion of [['all','Todos'],['cultural','Cultural'],['naturaleza','Naturaleza'],['playa','Sol y Playa'],['gastro','Gastronómico'],['religion','Religioso']]; track opcion[0]) {
+        <button class="btn"
+          [class.btn-primary]="filtro() === opcion[0]"
+          [class.btn-outline-primary]="filtro() !== opcion[0]"
+          (click)="setFiltro(opcion[0])">
+          {{ opcion[1] }}
+        </button>
+      }
+    </div>
+
+    <!-- Grid de destinos filtrados usando app-destino-card -->
+    <div class="row g-3">
+      @for (d of destinosFiltrados(); track d.nombre) {
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up">
+          <div class="destino-masonry-card">
+            <img [src]="d.img" [alt]="d.nombre" loading="lazy">
+            <div class="destino-masonry-overlay">
+              <span class="badge mb-1" [class]="d.badgeClass">{{ d.badge }}</span>
+              <h5>{{ d.nombre }}</h5>
+              <p>{{ d.pais }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- TABLA DE PRECIOS POR DESTINO -->
+<section class="py-5 bg-body-secondary" aria-labelledby="precios-dest-title">
+  <div class="container">
+    <div class="text-center mb-4" data-aos="fade-up">
+      <span class="section-eyebrow">Tarifas</span>
+      <h2 id="precios-dest-title">Precios por Destino</h2>
+      <p class="text-muted">Precios en USD por persona. Consultá por paquetes familiares y grupos.</p>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Destino</th><th>País</th><th>Categoría</th><th>Duración</th><th>Precio base</th><th>Incluye vuelo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Machu Picchu</strong></td><td>Perú</td><td><span class="badge bg-warning text-dark">Cultural</span></td><td>7 días</td><td class="fw-bold">$1.250</td><td><i class="bi bi-check-circle-fill text-success"></i></td></tr>
+          <tr><td><strong>Patagonia</strong></td><td>Argentina</td><td><span class="badge bg-primary">Naturaleza</span></td><td>10 días</td><td class="fw-bold">$980</td><td><i class="bi bi-check-circle-fill text-success"></i></td></tr>
+          <tr><td><strong>Río de Janeiro</strong></td><td>Brasil</td><td><span class="badge bg-success">Playa</span></td><td>6 días</td><td class="fw-bold">$850</td><td><i class="bi bi-check-circle-fill text-success"></i></td></tr>
+          <tr><td><strong>Cataratas del Iguazú</strong></td><td>Arg/Brasil</td><td><span class="badge bg-primary">Naturaleza</span></td><td>4 días</td><td class="fw-bold">$620</td><td><i class="bi bi-check-circle-fill text-success"></i></td></tr>
+          <tr><td><strong>Buenos Aires</strong></td><td>Argentina</td><td><span class="badge bg-warning text-dark">Cultural</span></td><td>4 días</td><td class="fw-bold">$490</td><td><i class="bi bi-dash text-muted"></i></td></tr>
+          <tr><td><strong>Cusco</strong></td><td>Perú</td><td><span class="badge bg-warning text-dark">Cultural</span></td><td>5 días</td><td class="fw-bold">$720</td><td><i class="bi bi-check-circle-fill text-success"></i></td></tr>
+          <tr><td><strong>Cartagena de Indias</strong></td><td>Colombia</td><td><span class="badge bg-success">Playa</span></td><td>5 días</td><td class="fw-bold">$680</td><td><i class="bi bi-check-circle-fill text-success"></i></td></tr>
+          <tr><td><strong>Santuario de Luján</strong></td><td>Argentina</td><td><span class="badge bg-danger">Religioso</span></td><td>2 días</td><td class="fw-bold">$180</td><td><i class="bi bi-dash text-muted"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
